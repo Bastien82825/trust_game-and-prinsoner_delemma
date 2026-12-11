@@ -127,6 +127,7 @@
         </div>
         <div id="turnstile-box" style="margin:10px 0;"></div>
         <button id="btn-consent" onclick="agreeConsent()" disabled>同意</button>
+        <button id="btn-decline" onclick="declineConsent()" style="background:#7f8c8d; margin-left:10px;">不同意</button>
         <p id="consent-msg" style="font-size:13px; color:#c0392b; min-height:1.2em;"></p>
     </div>
 
@@ -320,6 +321,12 @@
         <button id="btn-submit-all" onclick="submitAllData()">完成並提交</button>
     </div>
 
+    <!-- 不同意參與：直接致謝（不記錄任何資料） -->
+    <div id="step-declined" class="step">
+        <h2>感謝您的關心</h2>
+        <p>您選擇不參與本研究，我們尊重您的決定，本系統不會記錄您的任何資料。再次感謝您撥冗閱讀，您可以直接關閉此網頁。</p>
+    </div>
+
     <!-- 結束頁面 -->
     <div id="step-end" class="step">
         <h2>實驗完成！</h2>
@@ -356,7 +363,7 @@
     // ================= V2 新增設定（2026-12-11） =================
     const CONSENT_VERSION = "V2";
     // Cloudflare Turnstile 網站金鑰（Site key，可公開）。尚未申請時留空字串，將略過驗證（僅限測試）。
-    const TURNSTILE_SITEKEY = "0x4AAAAAAGqfNW_tx5cVQrXr";
+    const TURNSTILE_SITEKEY = "";
     const CELL_TARGET = 36;     // 每一格（對手類型 × 賽局角色）的有效樣本目標人數
     const MAX_LOGINS = 420;     // 登入（按下同意）人數上限
     const AI_DECIDE_TIMEOUT_MS = 20000; // 等待AI決策的最長時間，逾時改用文獻機率抽樣
@@ -485,6 +492,8 @@
         let tsOk = TEST_MODE || !TURNSTILE_SITEKEY || !!turnstileToken;
         document.getElementById("btn-consent").disabled = !(ageOk && tsOk);
     }
+
+    function declineConsent() { showStep("step-declined"); }
 
     async function agreeConsent() {
         let msg = document.getElementById("consent-msg");
@@ -699,7 +708,7 @@
     function buildDemographicsCards() {
         expData.withdrawCode = genWithdrawCode();
         document.getElementById("demographics-cards-container").innerHTML = `
-            <div class="demo-group"><label>1. 請問您的年齡：</label><input type="number" id="demo-age" min="0" max="99" placeholder="請輸入年齡 (0-99)"></div>
+            <div class="demo-group"><label>1. 請問您的年齡：</label><input type="number" id="demo-age" min="18" max="99" placeholder="請輸入年齡 (18-99)"></div>
             <div class="demo-group">
                 <label>2. 請問您的性別：</label>
                 <div class="demo-group-inline">
@@ -1711,8 +1720,8 @@
         // 註：Email為選填欄位，不強制填寫、也不檢查格式
 
         let ageNum = Number(age);
-        if (!Number.isInteger(ageNum) || ageNum < 0 || ageNum > 99) {
-            return alert("請輸入 0 到 99 之間的有效年齡！");
+        if (!Number.isInteger(ageNum) || ageNum < 18 || ageNum > 99) {
+            return alert("請輸入 18 到 99 之間的有效年齡！");
         }
 
         Object.assign(expData, { age: ageNum, gender: gender.value, edu: edu.value, occupation, religion, ethnicity, email });
