@@ -7,6 +7,7 @@
 
     <!-- ===== Firebase (免費 Spark 方案) — 用於等候大廳線上人數 + 真人配對 ===== -->
     <!-- 這兩支 SDK 走 Google 官方 CDN (gstatic.com)，GitHub Pages 靜態網站可直接載入 -->
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 
@@ -98,27 +99,66 @@
 </head>
 <body>
 <div class="container">
-    <div class="version-tag">版本：第V1版　日期：2026年10月06日</div>
+    <div class="version-tag">版本：第V2版　日期：2026年12月11日</div>
     <!-- 知情同意書 -->
     <div id="step-consent" class="step active">
         <h2>問卷知情說明頁</h2>
         <div class="consent-text">
         <p>親愛的先生/小姐，您好：</p>
-        <p>這是一份國科會補助(115WFA0710340)由國立中央大學企業管理學系執行的計畫，計畫目的是透過實驗及問卷探討關於人們對AI聊天機器人與人類的態度差異研究，調查對象主要為年滿18歲之學生但不限於學生。實驗部分邀請您面對人類或AI聊天機器人為對手進行經典經濟賽局遊戲，問卷部分則涉及對AI聊天機器人之使用經驗、態度傾向等，您所填寫的內容無關對錯，請您放心填答。</p>
-        <p>完成整個實驗約需5-10分鐘，主要視乎您對賽局遊戲了解程度而定，感謝您撥冗參與。</p>
-        <p>本問卷採不記名且無法辨識個人的方式作答，惟實驗中有需要您設定暱稱與選填Email有可能間接與個人連結，因此資料蒐集完成後會刪除相關資料重新排序進行二次編碼後才交由研究人員進行資料分析，所蒐集的資訊保存至116年9月計畫完成後即刪除。其他人員不會接觸到研究相關資料，研究團隊會遵守學術倫理，維護您的隱私及善盡保密責任，盡量減少可能的風險。此研究未來發表採整體分析，您不會被辨識出，將發表於學術期刊，亦無衍生的商業利益。整體計畫智慧財產權依法歸屬於國立中央大學企業管理學系。</p>
-        <p>全程研究採線上問卷平台作答，您可以自由決定是否參與及填寫，亦可中途不填寫，無需感到壓力。本實驗完成後，您將收到30點LinePoints作為您撥出時間參與的補償，根據經典經濟賽局遊戲結果，您可能額外獲得最多50點LinePoints。問卷最後會詢問您Email作為LinePoints發放的依據，您可以選擇是否填寫。若日後希望退出並刪除所有資料亦僅能透過Email進行辨識，若您決定不填寫Email，惟本團隊無法辨識您當時所填答的問卷內容進行刪除，敬請見諒！</p>
+        <p>這是一份國科會補助(115WFA0710340)由國立中央大學企業管理學系執行的計畫，計畫目的是透過實驗及問卷探討關於人們對AI聊天機器人與人類的態度差異研究，調查對象主要為年滿18歲以上之成年人（不限於學生）。實驗部分邀請您面對人類或AI聊天機器人為對手進行經典經濟賽局遊戲，問卷部分則涉及對AI聊天機器人之使用經驗、態度傾向等，您所填寫的內容無關對錯，請您放心填答。</p>
+        <p>完成整個實驗約需10分鐘，感謝您撥冗參與。</p>
+        <p>本問卷採不記名且無法辨識個人的方式作答，惟實驗中有需要您設定暱稱與選填Email有可能間接與個人連結，因此資料蒐集完成後會先移除Email等可能辨識個人之資料後，才交由研究人員進行資料分析，所蒐集的資訊保存至116年9月計畫完成後即刪除。其他人員不會接觸到研究相關資料，研究團隊會遵守學術倫理，維護您的隱私及善盡保密責任，盡量減少可能的風險。此研究未來發表採整體分析，您不會被辨識出，將發表於學術期刊，亦無衍生的商業利益。整體計畫智慧財產權依法歸屬於國立中央大學企業管理學系。</p>
+        <p>您按下「同意」之時間與本說明頁版本，會與您的作答資料一併記錄於同一筆資料，保存至計畫完成後銷毀。您選填之Email僅供發放LINE Points使用，存放於與研究資料分開之工作表，資料分析前會先移除。</p>
+        <p>您於本問卷填答之內容會傳送至境外第三方AI服務與雲端資料庫（Groq、Google、Firebase）。與AI聊天機器人之對話原文不會被儲存，系統僅記錄您所選之話題、對話回合數、輸入字數、互動時間及您事後填寫之感想；請勿於對話中輸入姓名、聯絡方式、健康資訊或其他個人隱私。本研究團隊不蒐集您的IP位址，惟本研究網頁所使用之第三方服務（GitHub、Google、Cloudflare、Groq）於連線時會依其政策處理您的IP位址等連線資訊，研究團隊無法取得這些資料。</p>
+        <p>參與可能之風險：遊戲決策或與AI聊天機器人互動可能令您感到壓力或心理不適；AI聊天機器人之回應具不可預測性，可能不準確或令您不悅；資料經網路傳輸亦有外洩之可能風險。若感到不適，您可隨時關閉網頁停止參與，尚未送出之資料不會被記錄；若AI互動中偵測到情緒困擾，系統亦會提供求助資源並終止該次實驗。</p>
+        <p>全程研究採線上問卷平台作答，您可以自由決定是否參與及填寫，亦可中途不填寫，無需感到壓力。本實驗完成後，您將收到30點LinePoints作為您撥出時間參與的補償，根據經典經濟賽局遊戲結果，您可能額外獲得最多50點LinePoints。問卷最後會詢問您Email作為LinePoints發放的依據，您可以選擇是否填寫。您將於基本資料頁面取得一組4碼隨機代碼，請自行記下。若日後希望撤回並刪除您的資料，可憑隨機代碼於資料銷毀日（116年9月計畫完成）前聯繫研究團隊；填寫Email者亦可憑Email辨識，惟Email對照資料將於資料蒐集結束且LINE Points發放完成後約7日內刪除。資料完成銷毀後即無法撤回，敬請見諒！</p>
         <p>若您想詢問本問卷內容，或有興趣得知研究結果，此研究預計將於116年9月完成，您可以透過Email詢問，也歡迎您依照下述聯絡方式索取研究結果摘要。本研究由聯新國際醫院人體試驗委員會倫理審查通過，若想諮詢參與研究的權益或提出申訴，請聯絡聯新國際醫院受試者保護中心戴小姐，電話:03-494-1234＃2047，email：daiyj@landseed.com.tw。</p>
         <p>敬祝　身體健康、萬事如意</p>
         <p>計畫主持人 李憶萱 老師<br>國立中央大學企業管理學系<br>聯絡電話: 0939-008871 /Email:yihsuanlee@mgt.ncu.edu.tw</p>
         <p>研究助理 張温穎 博士<br>國立中央大學企業管理學系<br>聯絡電話: 0930-805725 /Email:willy82825@gmail.com</p>
-        <p class="consent-note">※如同意填寫，請您自行列印或儲存本頁內容，並請點選下方「同意」按鈕作答<br>※此網站可能紀錄您的IP位址及電子信箱等個資，但僅供研究團隊參考且善盡保密之責</p>
-        <p class="consent-note">說明頁版本：第V1版<br>日期：西元2026年10月06日<br>參考來源：國立成功大學人類研究倫理審查委員會2020.09.21修正範例版</p>
+        <p class="consent-note">※如同意填寫，請您自行列印或儲存本頁內容，並請勾選「我已年滿18歲」並點選下方「同意」按鈕後作答<br>※本研究團隊不蒐集您的IP位址（詳見上述說明）。</p>
+        <p class="consent-note">說明頁版本：第V2版<br>日期：西元2026年12月11日<br>參考來源：國立成功大學人類研究倫理審查委員會2020.09.21修正範例版</p>
         </div>
-        <button onclick="showStep('step-pre-anthro')">同意</button>
+        <div class="demo-group" style="margin-top:10px;">
+            <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+                <input type="checkbox" id="consent-age-check" onchange="updateConsentButton()">
+                <span>我已年滿18歲</span>
+            </label>
+        </div>
+        <div id="turnstile-box" style="margin:10px 0;"></div>
+        <button id="btn-consent" onclick="agreeConsent()" disabled>同意</button>
+        <p id="consent-msg" style="font-size:13px; color:#c0392b; min-height:1.2em;"></p>
     </div>
 
-    <!-- 前測 -->
+    <!-- 本裝置已參加過 -->
+    <div id="step-already-done" class="step">
+        <h2>您已參加過本研究</h2>
+        <p>系統偵測到此裝置已完成過本研究，每位受試者僅能參加一次，感謝您的關心與參與。</p>
+    </div>
+
+    <!-- 招募額滿 -->
+    <div id="step-full" class="step">
+        <h2>招募已額滿</h2>
+        <p>本研究目前招募已額滿，感謝您的關心。</p>
+    </div>
+
+    <!-- 情緒困擾：求助資源並終止實驗 -->
+    <div id="step-crisis" class="step">
+        <h2>我們關心您的狀況</h2>
+        <p style="line-height:1.8;">如果您目前心情不好或感到困擾，您並不孤單，也歡迎隨時尋求協助。為了您的狀況，本次實驗將在此停止，系統不會記錄您在本次實驗中的任何資料。</p>
+        <div class="info-card" style="line-height:1.9;">
+            <div><strong>【校內資源（中央大學）】</strong></div>
+            <div>校安中心（24小時）：03-280-5666、0911-949-630（校內分機 57212）</div>
+            <div>諮商中心（週一至週五 9:00-17:00）：03-422-7151 分機 57263／57264</div>
+            <div style="margin-top:8px;"><strong>【校外資源（24小時）】</strong></div>
+            <div>安心專線：1925</div>
+            <div>生命線：1995</div>
+            <div>張老師專線：1980</div>
+        </div>
+        <p>您現在可以關閉此頁面。</p>
+    </div>
+
+<!-- 前測 -->
     <div id="step-pre-anthro" class="step">
         <h3>請回答您過去使用AI聊天機器人的狀況</h3>
 
@@ -132,6 +172,13 @@
         <div id="pre-anthro-questions"></div>
 
         <button onclick="submitPreAnthro()">下一步</button>
+    </div>
+
+    <!-- 聊天前提醒頁：5秒自動跳轉 -->
+    <div id="step-chat-reminder" class="step">
+        <h3>聊天前的提醒</h3>
+        <p style="font-size:18px; line-height:1.8; color:#c0392b; font-weight:bold;">請勿輸入姓名、聯絡方式、健康資訊或其他個人隱私。</p>
+        <button onclick="proceedFromReminder()">我了解了，下一步</button>
     </div>
 
     <!-- 中性話題互動 (僅 AI_Chat 組) -->
@@ -277,6 +324,8 @@
     <div id="step-end" class="step">
         <h2>實驗完成！</h2>
         <p>感謝您的參與。您的數據已成功儲存。</p>
+        <p>您的隨機代碼：<strong id="end-code" style="font-size:22px; color:#c0392b; letter-spacing:3px;"></strong><br>
+        <span style="font-size:13px; color:#555;">若日後想撤回資料，請憑此代碼聯繫研究團隊（116年9月資料銷毀日前）。</span></p>
     </div>
 </div>
 
@@ -304,6 +353,20 @@
     // 研究者可於蒐集一定人數後，依實際觀察到的合作率手動調整下列數值。
     const LIT_PARAMS = { TRUST_P1_COOPERATE: 141 / 198, TRUST_P2_COOPERATE: 102 / 144, PD_COOPERATE: 0.45 };
 
+    // ================= V2 新增設定（2026-12-11） =================
+    const CONSENT_VERSION = "V2";
+    // Cloudflare Turnstile 網站金鑰（Site key，可公開）。尚未申請時留空字串，將略過驗證（僅限測試）。
+    const TURNSTILE_SITEKEY = "0x4AAAAAAGqfNW_tx5cVQrXr";
+    const CELL_TARGET = 36;     // 每一格（對手類型 × 賽局角色）的有效樣本目標人數
+    const MAX_LOGINS = 420;     // 登入（按下同意）人數上限
+    const AI_DECIDE_TIMEOUT_MS = 20000; // 等待AI決策的最長時間，逾時改用文獻機率抽樣
+    const DEVICE_FLAG_KEY = "study1_done_v2";
+    const QUERY = new URLSearchParams(window.location.search);
+    const TEST_MODE = QUERY.get("test") === "1" || QUERY.get("testGame") !== null; // 測試模式：不擋裝置、不驗證Turnstile、不佔配額、資料寫入「測試資料」分頁
+    let turnstileToken = null;
+    let mySlotCell = null;      // 目前佔用的配額格 key
+    const CRISIS_KEYWORDS = ["自殺", "想死", "不想活", "輕生", "自殘", "割腕", "結束生命", "活不下去", "傷害自己", "跳樓", "尋死", "了結自己", "不想再活"];
+
     const MATCH_WAIT_TIMEOUT_MS = 30000;   // 真人配對逾時：30秒
     const PARTNER_CHOICE_TIMEOUT_MS = 30000; // 配對成功後，等待真人對手做出選擇的逾時保護
 
@@ -321,7 +384,9 @@
         matchType: "",       // 實際配對結果："Human" | "Simulated_Fallback" | "AI"（用於研究者除錯/debrief，不對受試者顯示）
         passedQuiz: true, quizTries: 0,
         preHabit: {}, preAttitude: {}, preAnthro: {}, postAnthro: {},
-        chatResponse: "", chatLog: "", chatTurns: 0,
+        chatResponse: "", chatTurns: 0, chatChars: 0, chatDurationSec: 0, // V2：不儲存對話原文，僅記錄話題、回合數、字數與時間
+        consentAt: "", consentVersion: CONSENT_VERSION, withdrawCode: "",
+        analysisGroup: "", oppChoiceSource: "", opponentSwitchedToAI: false, isTest: TEST_MODE,
         gamePlayed: "", gameKnowledge: "",
         choice: "", pred: "", conf: 0, payoff: 0, oppChoice: "",
         totalPoints: 0,
@@ -369,46 +434,167 @@
         { label: "約會遲到", text: "男女生交往，約會不遲到算是基本嗎？根據Dcard上的一個投票，多數人能接受遲到30分鐘內，遲到多久會讓你開始生氣？對方先傳訊息說會晚到會有差嗎？" }
     ];
     let topicChosen = false;
+    let chatStartTime = 0;
 
-    // ================= 9組隨機分派：3種對手條件 × 3種賽局/角色條件 =================
-    // 注意：Human組因真人配對困難，權重加倍（陣列中放兩次"Human"），
-    // 故實際機率為 AI_Chat 1/4、AI_NoChat 1/4、Human 1/2，而非均等的1/3。
-    const opponentGroups = ["AI_Chat", "AI_NoChat", "Human", "Human"];
+    // ================= 6格分派（V2）：3種對手條件 × 2種信任遊戲角色 =================
+    // 每格目標 CELL_TARGET(36) 位有效樣本，共 216 位；以 Firebase 配額（quota）即時控管，額滿的格不再分派。
+    // 對手條件：AI_Chat（AI有聊天）、AI_NoChat（AI無聊天）、Human（真人）
+    const opponentGroups = ["AI_Chat", "AI_NoChat", "Human"];
+    const trustRoles = ["Player1", "Player2"];
+    const allCells = [];
+    opponentGroups.forEach(g => trustRoles.forEach(r => allCells.push(g + "_" + r)));
+    /* [PD-SUSPENDED 2026-12-11] 原9組設計：囚徒困境（PD）暫停使用，程式碼保留於各處註解中以備日後檢視。
     const gameConditions = ["Trust_P1", "Trust_P2", "PD"];
+    // 原本Human組權重加倍：const opponentGroups = ["AI_Chat", "AI_NoChat", "Human", "Human"];
+    */
 
     window.onload = function() {
-        // ===== 測試專用：網址加上 ?testGame=Trust_P1 / Trust_P2 / PD 可強制指定分組，跳過隨機分派 =====
-        // 例如要測真人配對，開兩個分頁分別用：
-        //   ...index.html?testGame=Trust_P1   （另一分頁用 Trust_P2）
-        //   ...index.html?testGame=PD          （另一分頁也用 PD）
-        // 正式受試者收到的連結不會帶這個參數，完全不受影響。
-        const testGame = new URLSearchParams(window.location.search).get("testGame");
+        // 本裝置已完成過 → 擋下（測試模式不擋）
+        if (!TEST_MODE) {
+            try { if (localStorage.getItem(DEVICE_FLAG_KEY)) { showStep("step-already-done"); return; } } catch (e) {}
+        }
+        if (TEST_MODE) {
+            let b = document.createElement("div");
+            b.style.cssText = "background:#fff3cd;color:#856404;padding:6px;font-size:13px;text-align:center;margin-bottom:8px;";
+            b.innerText = "【測試模式】資料將寫入「測試資料」分頁，不佔用正式配額";
+            document.querySelector(".container").prepend(b);
+        }
+        renderTurnstile();
+        updateConsentButton();
+    };
 
-        if (testGame === "Trust_P1" || testGame === "Trust_P2" || testGame === "PD") {
-            expData.opponentGroup = "Human";
-            if (testGame === "Trust_P1") { expData.gameType = "Trust"; expData.trustRole = "Player1"; }
-            else if (testGame === "Trust_P2") { expData.gameType = "Trust"; expData.trustRole = "Player2"; }
-            else { expData.gameType = "PD"; expData.trustRole = ""; }
-        } else {
-            expData.opponentGroup = opponentGroups[Math.floor(Math.random() * opponentGroups.length)];
-            let gc = gameConditions[Math.floor(Math.random() * 3)];
-            if (gc === "Trust_P1") { expData.gameType = "Trust"; expData.trustRole = "Player1"; }
-            else if (gc === "Trust_P2") { expData.gameType = "Trust"; expData.trustRole = "Player2"; }
-            else { expData.gameType = "PD"; expData.trustRole = ""; }
+    // ---- Turnstile + 同意按鈕
+    function renderTurnstile() {
+        if (TEST_MODE || !TURNSTILE_SITEKEY) return;
+        let tries = 0;
+        let t = setInterval(() => {
+            if (window.turnstile) {
+                clearInterval(t);
+                window.turnstile.render("#turnstile-box", {
+                    sitekey: TURNSTILE_SITEKEY,
+                    callback: tok => { turnstileToken = tok; updateConsentButton(); },
+                    "expired-callback": () => { turnstileToken = null; updateConsentButton(); },
+                    "error-callback": () => { turnstileToken = null; updateConsentButton(); }
+                });
+            } else if (++tries > 50) clearInterval(t);
+        }, 200);
+    }
+
+    function updateConsentButton() {
+        let ageOk = document.getElementById("consent-age-check").checked;
+        let tsOk = TEST_MODE || !TURNSTILE_SITEKEY || !!turnstileToken;
+        document.getElementById("btn-consent").disabled = !(ageOk && tsOk);
+    }
+
+    async function agreeConsent() {
+        let msg = document.getElementById("consent-msg");
+        msg.innerText = "";
+        if (!document.getElementById("consent-age-check").checked) { msg.innerText = "請先勾選「我已年滿18歲」"; return; }
+        let btn = document.getElementById("btn-consent");
+        btn.disabled = true;
+
+        // 1) Turnstile 真人驗證（後端向Cloudflare查驗，金鑰存放於Apps Script）
+        if (!TEST_MODE && TURNSTILE_SITEKEY) {
+            try {
+                let r = await fetch(GAS_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+                    body: JSON.stringify({ action: "verifyTurnstile", token: turnstileToken }) });
+                let d = await r.json();
+                if (!d.ok) { msg.innerText = "真人驗證未通過，請重新整理頁面再試。"; btn.disabled = false; return; }
+            } catch (e) { msg.innerText = "驗證服務暫時無法使用，請稍後再試。"; btn.disabled = false; return; }
         }
 
-        // AI_Chat / AI_NoChat 組的對手本來就是AI，直接標記matchType，
-        // 方便之後看資料時一眼分辨「真人配對成功／逾時退回模擬／AI對手」
-        if (expData.opponentGroup !== "Human") {
-            expData.matchType = "AI";
-        }
+        // 2) 記錄同意時間（僅暫存於瀏覽器，最後送出資料時才一併寫入）
+        expData.consentAt = new Date().toISOString();
 
+        // 3) 分派組別（含配額控管）
+        let ok = await assignCell();
+        if (!ok) { showStep("step-full"); return; }
+
+        // 4) 依組別建立畫面
+        if (expData.opponentGroup !== "Human") expData.matchType = "AI";
         buildDemographicsCards();
         renderLikertCards();
         initPresence();
-    };
+        showStep("step-pre-anthro");
+    }
 
+    // ---- 配額分派：以 Firebase 的 quota 節點做 transaction，避免超收。測試模式或Firebase不可用時退回純隨機。
+    function randomCell() { return allCells[Math.floor(Math.random() * allCells.length)]; }
+
+    function applyCell(cell) {
+        let [g, role] = cell.split("_");
+        expData.opponentGroup = g;
+        expData.gameType = "Trust";
+        expData.trustRole = role;
+    }
+
+    async function assignCell() {
+        // 測試用：?testGame=Trust_P1|Trust_P2 強制成真人組；?testGroup=AI_Chat|AI_NoChat|Human 強制對手類型
+        let testGame = QUERY.get("testGame"), testGroup = QUERY.get("testGroup");
+        if (TEST_MODE || !fbDb) {
+            let cell = randomCell();
+            applyCell(cell);
+            if (testGame === "Trust_P1") { expData.trustRole = "Player1"; expData.opponentGroup = "Human"; }
+            if (testGame === "Trust_P2") { expData.trustRole = "Player2"; expData.opponentGroup = "Human"; }
+            if (testGroup && opponentGroups.includes(testGroup)) expData.opponentGroup = testGroup;
+            return true;
+        }
+        let chosen = null, full = false;
+        try {
+            await fbDb.ref("quota").transaction(q => {
+                chosen = null; full = false;
+                q = q || {};
+                let slots = q.slots || {};
+                let logins = q.loginCount || 0;
+                if (logins >= MAX_LOGINS) { full = true; return; } // 中止transaction（不寫入）
+                let open = allCells.filter(c => Object.keys(slots[c] || {}).length < CELL_TARGET);
+                if (open.length === 0) { full = true; return; }
+                chosen = open[Math.floor(Math.random() * open.length)];
+                slots[chosen] = slots[chosen] || {};
+                slots[chosen][expData.subjectId] = "reserved";
+                q.slots = slots;
+                q.loginCount = logins + 1;
+                return q;
+            });
+        } catch (e) {
+            console.warn("[配額] transaction失敗，改用隨機分派：", e);
+            chosen = randomCell(); full = false;
+        }
+        if (full || !chosen) return false;
+        mySlotCell = chosen;
+        applyCell(chosen);
+        // 中途離開（關閉分頁／斷線）時自動釋出名額
+        try { fbDb.ref(`quota/slots/${chosen}/${expData.subjectId}`).onDisconnect().remove(); } catch (e) {}
+        return true;
+    }
+
+    function releaseMySlot() {
+        if (!fbDb || !mySlotCell) return;
+        fbDb.ref(`quota/slots/${mySlotCell}/${expData.subjectId}`).remove();
+        mySlotCell = null;
+    }
+
+    // 配對逾時改派AI：名額改計入 AI_NoChat 的同角色格
+    function moveSlotToAINoChat() {
+        if (!fbDb || !mySlotCell) return;
+        let newCell = "AI_NoChat_" + expData.trustRole;
+        fbDb.ref(`quota/slots/${mySlotCell}/${expData.subjectId}`).remove();
+        let ref = fbDb.ref(`quota/slots/${newCell}/${expData.subjectId}`);
+        ref.set("reserved");
+        ref.onDisconnect().remove();
+        mySlotCell = newCell;
+    }
+
+    function markSlotDone() {
+        if (!fbDb || !mySlotCell) return;
+        let ref = fbDb.ref(`quota/slots/${mySlotCell}/${expData.subjectId}`);
+        ref.onDisconnect().cancel();
+        ref.set("done");
+    }
+
+    let crisisTriggered = false;
     function showStep(stepId) {
+        if (crisisTriggered && stepId !== "step-crisis") return; // 已觸發求助流程，不得再進入其他畫面
         document.querySelectorAll('.step').forEach(el => el.classList.remove('active'));
         document.getElementById(stepId).classList.add('active');
     }
@@ -474,9 +660,7 @@
         // Human組的對手不是AI聊天機器人，這組題目顯示但灰化、不可填答（見section-disabled樣式）
         document.getElementById("post-anthro-questions").innerHTML =
             anthroItems.map((itemText, idx) => createLikertHTML(`${idx + 1}. ${itemText}`, `post_anthro_${idx + 1}`)).join('');
-        if (expData.opponentGroup === "Human") {
-            document.querySelectorAll('#post-anthro-questions input[type="radio"]').forEach(el => el.disabled = true);
-        }
+        updatePostAnthroState();
 
         // 賽局理解度題組
         document.getElementById("game-know-container").innerHTML =
@@ -491,7 +675,29 @@
             gamblingCravingItems.map((itemText, idx) => createLikertHTML(`${idx + 1}. ${itemText}`, `gambling_craving_${idx + 1}`)).join('');
     }
 
+    // Human組對手不是AI，後測感知擬人化題組灰化；若配對逾時改由AI接手，則開放作答
+    function isOpponentAI() {
+        return expData.opponentGroup !== "Human" || expData.matchType === "Simulated_Fallback" || expData.opponentSwitchedToAI;
+    }
+    function updatePostAnthroState() {
+        let box = document.getElementById("post-anthro-questions");
+        if (!box) return;
+        let disable = !isOpponentAI();
+        box.classList.toggle("section-disabled", disable);
+        box.querySelectorAll('input[type="radio"]').forEach(el => el.disabled = disable);
+        let note = document.getElementById("post-anthro-note");
+        if (note) note.style.display = disable ? "block" : "none";
+    }
+
+    function genWithdrawCode() {
+        const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // 去除易混淆字元 I/O/0/1
+        let c = "";
+        for (let i = 0; i < 4; i++) c += chars[Math.floor(Math.random() * chars.length)];
+        return c;
+    }
+
     function buildDemographicsCards() {
+        expData.withdrawCode = genWithdrawCode();
         document.getElementById("demographics-cards-container").innerHTML = `
             <div class="demo-group"><label>1. 請問您的年齡：</label><input type="number" id="demo-age" min="0" max="99" placeholder="請輸入年齡 (0-99)"></div>
             <div class="demo-group">
@@ -521,11 +727,15 @@
 
             <h4 style="margin-top:25px;">您對於這個AI聊天機器人的感覺為？</h4>
             <div id="post-anthro-questions" class="${expData.opponentGroup === 'Human' ? 'section-disabled' : ''}"></div>
-            ${expData.opponentGroup === 'Human' ? '<p style="font-size:13px; color:#95a5a6; margin-top:-10px;">（您的對手為真實玩家，此部分不需填答）</p>' : ''}
+            <p id="post-anthro-note" style="font-size:13px; color:#95a5a6; margin-top:-10px; display:${expData.opponentGroup === 'Human' ? 'block' : 'none'};">（您的對手為真實玩家，此部分不需填答）</p>
 
             <div class="demo-group" style="margin-top:25px;">
                 <label>7. 請問您的Email（選填）：</label>
                 <input type="text" id="demo-email" placeholder="僅用於發放LinePoints，不填也可以送出">
+            </div>
+            <div class="info-card" style="margin-top:20px;">
+                <div style="font-size:15px;">您的隨機代碼：<strong style="font-size:26px; letter-spacing:4px; color:#c0392b;">${expData.withdrawCode}</strong></div>
+                <div style="font-size:13px; color:#555; margin-top:6px;">請自行記下此代碼。日後若想撤回並刪除您的資料，可憑此代碼聯繫研究團隊（資料銷毀日116年9月前）。</div>
             </div>
         `;
     }
@@ -587,13 +797,33 @@
         });
         if (!response.ok) throw new Error("AI API 回應錯誤 (" + response.status + ")");
         let data = await response.json();
-        return data.reply || "";
+        let reply = data.reply || "";
+        if (reply.includes("[[CRISIS]]")) { triggerCrisis(); return ""; } // AI判斷受試者表達情緒困擾
+        return reply;
+    }
+
+    // ================= 情緒困擾：彈出求助資源並終止實驗（不記錄任何資料） =================
+    function containsCrisisKeyword(text) {
+        return CRISIS_KEYWORDS.some(k => text.includes(k));
+    }
+    function triggerCrisis() {
+        if (crisisTriggered) return;
+        clearTimeout(idleNudgeTimer);
+        clearTimeout(aiInfoTimer);
+        clearTimeout(reminderTimer);
+        crisisTriggered = true;
+        // 求助資源（依中央大學諮商中心資源頁）。資料僅於最後送出時才寫入，故此時尚無任何研究資料被記錄。
+        document.querySelectorAll('.step').forEach(el => el.classList.remove('active'));
+        document.getElementById("step-crisis").classList.add('active');
+        releaseMySlot();
+        cleanupPresence();
     }
 
     function sendChatMessage() {
         let input = document.getElementById("chat-input");
         let text = input.value.trim();
         if (!text) return;
+        if (containsCrisisKeyword(text)) { triggerCrisis(); return; }
 
         clearTimeout(idleNudgeTimer);
         idleNudgeSent = false;
@@ -671,17 +901,21 @@
         if (!topicChosen) return alert("請先選擇一個議題並與 AI 討論！");
         let text = document.getElementById("chat-response").value.trim();
         if (text.length < 30) return alert(`請至少輸入 30 字的感想！ (目前 ${text.length} 字)`);
+        if (containsCrisisKeyword(text)) { triggerCrisis(); return; }
 
         clearTimeout(idleNudgeTimer);
 
         expData.chatResponse = text;
-        // 第一則 user 訊息是按鈕帶入的題目（已另存於 chatTopic），不計入對話紀錄與輪數
+        // V2：不儲存對話原文。第一則 user 訊息是按鈕帶入的題目（已另存於 chatTopic），不計入輪數與字數。
         let realMsgs = chatMessages.slice(1);
-        expData.chatLog = realMsgs.map(m => (m.role === "user" ? "受試者" : "AI") + "：" + m.content).join(" ｜ ");
-        expData.chatTurns = realMsgs.filter(m => m.role === "user").length;
+        let userMsgs = realMsgs.filter(m => m.role === "user");
+        expData.chatTurns = userMsgs.length;
+        expData.chatChars = userMsgs.reduce((n, m) => n + m.content.length, 0);
+        expData.chatDurationSec = chatStartTime ? Math.round((Date.now() - chatStartTime) / 1000) : 0;
         expData.aiName = document.getElementById("chat-ai-name").value.trim();
+        chatMessages = []; // 對話原文不留存
 
-        initGameStage();
+        setupGame(); // V2流程：聊天結束 → 預測與決策
     }
 
     function submitGameExp() {
@@ -696,17 +930,13 @@
         expData.gameKnowledge = knowledge.value;
         expData.nickname = document.getElementById("demo-nickname").value.trim() || "匿名玩家";
 
-        // 若為Human組，提早在背景開始搜尋真人配對，讓受試者填答規則測驗/預測時同步進行，降低逾時機率
+        // 若為Human組，提早在背景開始搜尋真人配對，讓受試者填答規則測驗時同步進行，降低逾時機率
         if (expData.opponentGroup === "Human") {
             beginHumanMatching();
         }
 
-        // AI_Chat / AI_NoChat 組都先看AI組說明；AI_Chat組看完說明後才進入聊天互動；Human組直接進入遊戲
-        if (expData.opponentGroup === "AI_Chat" || expData.opponentGroup === "AI_NoChat") {
-            showAIInfoStep();
-        } else {
-            initGameStage();
-        }
+        // V2流程：等待大廳與暱稱 → 理解測驗 →（AI指導語）→（聊天組：提醒頁→聊天）→ 預測 → 決策
+        initGameStage();
     }
 
     // ================= 議題按鈕（受試者自選，每人按鈕順序隨機，選定後鎖住） =================
@@ -735,6 +965,7 @@
         btn.classList.add("selected");
 
         expData.chatTopic = topics[idx].text;
+        chatStartTime = Date.now();
 
         let input = document.getElementById("chat-input");
         input.disabled = false;
@@ -765,12 +996,35 @@
         aiInfoAdvanced = true;
         clearTimeout(aiInfoTimer);
 
-        // 只有 AI_Chat 組會在此說明步驟之後，接著進行中性話題互動；AI_NoChat組直接進入遊戲
+        // 只有 AI_Chat 組會在此說明步驟之後，先看提醒頁再進行中性話題互動；其餘直接進入預測與決策
         if (expData.opponentGroup === "AI_Chat") {
-            renderTopicButtons();
-            showStep("step-chat");
+            showReminderStep();
         } else {
-            initGameStage();
+            setupGame();
+        }
+    }
+
+    // ================= 聊天前提醒頁（5秒自動跳轉） =================
+    let reminderTimer = null, reminderAdvanced = false;
+    function showReminderStep() {
+        reminderAdvanced = false;
+        showStep("step-chat-reminder");
+        reminderTimer = setTimeout(() => proceedFromReminder(), 5000);
+    }
+    function proceedFromReminder() {
+        if (reminderAdvanced) return;
+        reminderAdvanced = true;
+        clearTimeout(reminderTimer);
+        renderTopicButtons();
+        showStep("step-chat");
+    }
+
+    // 理解測驗之後：對手為AI（含配對逾時改派者）才顯示AI指導語；真人組直接進入預測
+    function afterQuiz() {
+        if (isOpponentAI()) {
+            showAIInfoStep();
+        } else {
+            setupGame();
         }
     }
 
@@ -799,21 +1053,28 @@
 
     async function beginHumanMatching() {
         matchState.status = "searching";
-        console.log("[配對] 開始真人配對，subjectId=" + expData.subjectId + "，gameType=" + expData.gameType + "，trustRole=" + expData.trustRole + "，nickname=" + expData.nickname);
-        if (!fbDb) { console.warn("[配對] Firebase未初始化(fbDb為null)，直接改用模擬對手"); matchState.status = "fallback"; expData.matchType = "Simulated_Fallback"; return; }
+        console.log("[配對] 開始真人配對，subjectId=" + expData.subjectId + "，trustRole=" + expData.trustRole + "，nickname=" + expData.nickname);
+        if (!fbDb) { console.warn("[配對] Firebase未初始化(fbDb為null)，直接改用AI對手"); matchState.status = "fallback"; expData.matchType = "Simulated_Fallback"; handleMatchFallback(); return; }
 
         try {
-            if (expData.gameType === "Trust") {
-                await matchTrust();
-            } else {
-                await matchPD();
-            }
+            await matchTrust();
+            /* [PD-SUSPENDED 2026-12-11]
+            if (expData.gameType === "Trust") { await matchTrust(); } else { await matchPD(); }
+            */
         } catch (e) {
-            console.error("[配對] 配對過程發生錯誤，改為模擬對手：", e);
+            console.error("[配對] 配對過程發生錯誤，改為AI對手：", e);
             matchState.status = "fallback";
             expData.matchType = "Simulated_Fallback";
         }
+        if (matchState.status === "fallback") handleMatchFallback();
         console.log("[配對] 配對流程結束，最終狀態：", JSON.stringify(matchState), "matchType=" + expData.matchType);
+    }
+
+    // 配對逾時：改派AI對手，列入「AI無聊天」組（analysisGroup），名額改計入AI_NoChat同角色格
+    function handleMatchFallback() {
+        expData.analysisGroup = "AI_NoChat";
+        moveSlotToAINoChat();
+        updatePostAnthroState();
     }
 
     // 原子性地嘗試從佇列(queuePath)裡搶走排隊中的第一個人（排除自己的subjectId，避免PD組共用同一個佇列時搶到自己）：
@@ -917,6 +1178,7 @@
         }
     }
 
+    /* [PD-SUSPENDED 2026-12-11] 囚徒困境配對（暫停使用，保留供日後檢視）
     async function matchPD() {
         function finalizeAsClaimer(partnerId, partnerInfo) {
             let partnerNickname = (partnerInfo && partnerInfo.nickname) || "匿名玩家";
@@ -962,6 +1224,8 @@
         }
     }
 
+    */
+
     // 若受試者填答太快、配對仍在搜尋中，顯示等待畫面直到 searching 狀態結束
     async function ensureMatchingResolved() {
         if (expData.opponentGroup !== "Human") return;
@@ -970,7 +1234,7 @@
         console.log("[配對] 受試者答題速度較快，配對仍在searching中，顯示等待畫面");
         showStep("step-waiting");
         document.getElementById("waiting-title").innerText = "正在配對真實玩家中...";
-        document.getElementById("waiting-desc").innerText = "請稍候，最長等候 30 秒，逾時將自動由系統模擬對手接手。";
+        document.getElementById("waiting-desc").innerText = "請稍候，最長等候 30 秒，逾時將自動改由AI聊天機器人對手。";
         document.getElementById("pbar-box").style.display = "none";
         document.getElementById("waiting-countdown").style.display = "none";
 
@@ -984,7 +1248,7 @@
         let titleEl = document.getElementById("g-quiz-title");
         let contentEl = document.getElementById("g-quiz-content");
 
-        if (gameType === "Trust") {
+        if (true /* [PD-SUSPENDED] 原條件：gameType === "Trust" */) {
             titleEl.innerText = `一次性信任遊戲 - 規則說明與試玩`;
             contentEl.innerHTML = `
                 <p><strong>【遊戲規則】</strong></p>
@@ -1015,7 +1279,9 @@
                 </div>
                 <br>
             `;
-        } else {
+        }
+        /* [PD-SUSPENDED 2026-12-11] 囚徒困境規則與理解測驗（暫停使用）
+        else {
             titleEl.innerText = `囚徒困境 - 規則說明與理解測試`;
             contentEl.innerHTML = `
                 <p><strong>【遊戲規則】</strong></p>
@@ -1055,6 +1321,7 @@
                 <br>
             `;
         }
+        */
         showStep("step-quiz-game");
     }
 
@@ -1073,20 +1340,21 @@
         let ans = document.querySelector(`input[name="g_quiz_ans"]:checked`);
         if (!ans) return alert("請回答理解測試題目！");
 
-        let gameType = expData.gameType;
-        let isCorrect = (gameType === "Trust" && ans.value === "B") || (gameType === "PD" && ans.value === "30");
+        let isCorrect = (ans.value === "B"); // 信任遊戲正確答案
+        /* [PD-SUSPENDED 2026-12-11] 原：(gameType === "Trust" && ans.value === "B") || (gameType === "PD" && ans.value === "30") */
 
         expData.quizTries++;
 
         if (isCorrect) {
             await ensureMatchingResolved();
-            setupGame();
+            afterQuiz();
         } else {
             if (expData.quizTries >= 2) {
                 expData.passedQuiz = false;
+                releaseMySlot(); // 未通過者仍完成實驗並領取補償，但不納入有效樣本，名額釋出給其他人
                 alert("理解測驗未通過，您將繼續體驗遊戲，但數據將作紀錄標記。");
                 await ensureMatchingResolved();
-                setupGame();
+                afterQuiz();
             } else {
                 alert("答案不正確，請重新對照圖表並選擇正確答案！");
             }
@@ -1118,7 +1386,7 @@
 
         // 若原本是Human組但配對逾時、改由系統模擬對手接手(Simulated_Fallback)，畫面也一併顯示為AI聊天機器人，
         // 避免受試者看到「真實人類玩家」字樣卻其實對手是模擬出來的。
-        let isAI = expData.opponentGroup !== "Human" || expData.matchType === "Simulated_Fallback";
+        let isAI = isOpponentAI();
         let opponentDisplayName = isAI ? (expData.aiName || "AI 聊天機器人") : (matchState.partnerNickname || "真實人類玩家");
         document.getElementById("g-opponent-name").innerText = opponentDisplayName;
         document.getElementById("g-opponent-hint").innerText = isAI ?
@@ -1137,11 +1405,14 @@
                 choiceHTML = `<label><input type="radio" name="g_choice" value="Cooperate"> 選擇合作 (各得70分)</label>
                               <label><input type="radio" name="g_choice" value="Defect"> 選擇背叛 (您得100分)</label>`;
             }
-        } else {
+        }
+        /* [PD-SUSPENDED 2026-12-11] 囚徒困境決策頁（暫停使用）
+        else {
             instText = "囚徒困境規則：雙方同時決策。雙方合作各得70分；雙方背叛各得30分；一方背叛一方合作，背叛者得100分，合作者得0分。";
             choiceHTML = `<label><input type="radio" name="g_choice" value="Cooperate"> 選擇合作</label>
                           <label><input type="radio" name="g_choice" value="Defect"> 選擇背叛</label>`;
         }
+        */
 
         document.getElementById("g-instructions").innerHTML = `<p>${instText}</p>`;
         document.getElementById("g-decide-cards-container").innerHTML = `
@@ -1170,31 +1441,72 @@
         showStep("step-waiting");
     }
 
-    async function startGameInfoNext() {
-        let gameType = expData.gameType;
+    // ================= AI對手決策（V2）：由AI聊天機器人(Groq)依賽局規則與人類合作比例即時產生，「AI有聊天」與「AI無聊天」兩組使用相同提示詞。
+    // aiRole："P1"（選項 Cooperate / End）或 "P2"（選項 Cooperate / Defect）。AI服務失敗或回應格式錯誤時，改以文獻機率抽樣，並於 oppChoiceSource 記錄。
+    async function getAIDecision(aiRole) {
+        const valid = aiRole === "P1" ? ["Cooperate", "End"] : ["Cooperate", "Defect"];
+        try {
+            const ctrl = new AbortController();
+            const timer = setTimeout(() => ctrl.abort(), AI_DECIDE_TIMEOUT_MS);
+            let r = await fetch(GAS_URL, {
+                method: "POST",
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: JSON.stringify({ action: "aiDecide", aiRole }),
+                signal: ctrl.signal
+            });
+            clearTimeout(timer);
+            let d = await r.json();
+            if (d && valid.includes(d.choice)) { expData.oppChoiceSource = "LLM"; return d.choice; }
+            throw new Error("AI決策格式不正確：" + JSON.stringify(d));
+        } catch (e) {
+            console.warn("[AI決策] 失敗，改用文獻機率抽樣：", e);
+            expData.oppChoiceSource = "Fallback_Random";
+            if (aiRole === "P1") return Math.random() < LIT_PARAMS.TRUST_P1_COOPERATE ? "Cooperate" : "End";
+            return Math.random() < LIT_PARAMS.TRUST_P2_COOPERATE ? "Cooperate" : "Defect";
+        }
+    }
 
-        if (gameType === "Trust" && expData.trustRole === "Player2") {
+    // 已配對的真人對手逾時未回應：畫面告知，改由AI接手，並標記資料（不列入真人組分析）
+    function notifyPartnerTimeout() {
+        expData.matchType = "Simulated_Fallback_Partner_Timeout";
+        expData.opponentSwitchedToAI = true;
+        expData.analysisGroup = "Excluded_PartnerTimeout";
+        releaseMySlot();
+        updatePostAnthroState();
+        alert("【系統通知】您的真人對手已超過等候時間未回應，本局改由AI聊天機器人對手接手，感謝您的耐心等候。");
+    }
+
+    // 配對成功的真人局結束後清除Firebase上的配對紀錄（誰是最後讀取者誰負責刪除）
+    function cleanupMatch() {
+        if (!fbDb || !matchState.matchId) return;
+        fbDb.ref(`matches/${matchState.matchId}`).remove();
+        fbDb.ref(`matchAssignment/${expData.subjectId}`).remove();
+    }
+
+    async function startGameInfoNext() {
+        if (expData.trustRole === "Player2") {
             showWaitingScreen("對手（玩家 1）思考中...", "請稍候，對手正在進行決策選擇。");
 
             if (matchState.status === "matched") {
-                // 真人配對：等待對方(P1)寫入的選擇，逾時則退回模擬
+                // 真人配對：等待對方(P1)寫入的選擇，逾時則改由AI接手
                 runProgressBar(2000, () => {}); // 視覺上的緩衝動畫，不觸發結算
                 let result = await waitForPath(`matches/${matchState.matchId}/p1Choice`, v => v, PARTNER_CHOICE_TIMEOUT_MS);
                 if (result.timedOut) {
-                    expData.matchType = "Simulated_Fallback_Partner_Timeout";
-                    resolveP1Fallback();
+                    notifyPartnerTimeout();
+                    handleP1ChoiceReceived(await getAIDecision("P1"));
                 } else {
                     handleP1ChoiceReceived(result.value);
                 }
             } else {
-                runProgressBar(Math.floor(Math.random() * 2000) + 1500, () => {
-                    let p1Cooperated = Math.random() < LIT_PARAMS.TRUST_P1_COOPERATE;
-                    handleP1ChoiceReceived(p1Cooperated ? "Cooperate" : "End");
+                let decisionP = getAIDecision("P1");
+                runProgressBar(Math.floor(Math.random() * 2000) + 1500, async () => {
+                    handleP1ChoiceReceived(await decisionP);
                 });
             }
         } else {
             showStep("step-game-decide");
         }
+        /* [PD-SUSPENDED 2026-12-11] 原判斷：gameType === "Trust" && trustRole === "Player2"，其餘（含PD）直接進入決策頁 */
     }
 
     function handleP1ChoiceReceived(p1Choice) {
@@ -1203,17 +1515,13 @@
             expData.choice = "-";
             expData.payoff = 30;
             expData.totalPoints += 30;
+            if (matchState.status === "matched") cleanupMatch(); // P1已結束遊戲，P2為最後讀取者
             alert("【決策通知】對手（玩家 1）選擇了「背叛/直接結束遊戲」。\n本局遊戲直接結束，您與對手各獲得 30 分。");
             showPayoffResult();
         } else {
             expData.oppChoice = "Cooperate";
             showStep("step-game-decide");
         }
-    }
-
-    function resolveP1Fallback() {
-        let p1Cooperated = Math.random() < LIT_PARAMS.TRUST_P1_COOPERATE;
-        handleP1ChoiceReceived(p1Cooperated ? "Cooperate" : "End");
     }
 
     async function playGame() {
@@ -1223,69 +1531,66 @@
         expData.choice = choice.value;
         showWaitingScreen("對手選擇中...", "請稍候，系統正記錄決策數據。");
 
-        if (matchState.status === "matched") {
+        if (matchState.status === "matched" && !expData.opponentSwitchedToAI) {
             await playGameHuman(choice.value);
         } else {
-            runProgressBar(Math.floor(Math.random() * 2000) + 1000, () => {
-                calculatePayoffSimulated();
+            // AI對手：玩家1選合作時，由AI決定玩家2的選擇（AI知道玩家1已選合作）
+            let decisionP = (expData.trustRole === "Player1" && choice.value === "Cooperate") ? getAIDecision("P2") : null;
+            runProgressBar(Math.floor(Math.random() * 2000) + 1000, async () => {
+                await calculatePayoffAI(decisionP);
                 showPayoffResult();
             });
         }
     }
 
     async function playGameHuman(myChoice) {
-        let gameType = expData.gameType;
         let matchId = matchState.matchId;
 
-        if (gameType === "Trust") {
-            if (expData.trustRole === "Player1") {
-                await fbDb.ref(`matches/${matchId}/p1Choice`).set(myChoice);
-                if (myChoice === "End") {
-                    expData.payoff = 30; expData.oppChoice = "-";
-                    expData.totalPoints += 30;
-                    showPayoffResult();
-                    return;
-                }
-                // 合作，等待P2的選擇
-                let result = await waitForPath(`matches/${matchId}/p2Choice`, v => v, PARTNER_CHOICE_TIMEOUT_MS);
-                let p2Choice;
-                if (result.timedOut) {
-                    expData.matchType = "Simulated_Fallback_Partner_Timeout";
-                    p2Choice = (Math.random() < LIT_PARAMS.TRUST_P2_COOPERATE) ? "Cooperate" : "Defect";
-                } else {
-                    p2Choice = result.value;
-                }
-                expData.oppChoice = p2Choice;
-                expData.payoff = (p2Choice === "Cooperate") ? 70 : 0;
-                expData.totalPoints += expData.payoff;
+        if (expData.trustRole === "Player1") {
+            await fbDb.ref(`matches/${matchId}/p1Choice`).set(myChoice);
+            if (myChoice === "End") {
+                expData.payoff = 30; expData.oppChoice = "-";
+                expData.totalPoints += 30;
                 showPayoffResult();
-            } else {
-                // Player2：對方(P1)已合作才會走到這一步，直接送出自己的選擇並依規則計分（不需再等待P1）
-                await fbDb.ref(`matches/${matchId}/p2Choice`).set(myChoice);
-                expData.payoff = (myChoice === "Cooperate") ? 70 : 100;
-                expData.oppChoice = "Cooperate";
-                expData.totalPoints += expData.payoff;
-                showPayoffResult();
+                return;
             }
-        } else {
-            // PD：雙方各自送出選擇，需等待對方送出後才計分
-            let myField = matchState.myRole === "a" ? "choiceA" : "choiceB";
-            let otherField = matchState.myRole === "a" ? "choiceB" : "choiceA";
-            await fbDb.ref(`matches/${matchId}/${myField}`).set(myChoice);
-
-            let result = await waitForPath(`matches/${matchId}/${otherField}`, v => v, PARTNER_CHOICE_TIMEOUT_MS);
-            let oppChoice;
+            // 合作，等待P2的選擇
+            let result = await waitForPath(`matches/${matchId}/p2Choice`, v => v, PARTNER_CHOICE_TIMEOUT_MS);
+            let p2Choice;
             if (result.timedOut) {
-                expData.matchType = "Simulated_Fallback_Partner_Timeout";
-                oppChoice = (Math.random() < LIT_PARAMS.PD_COOPERATE) ? "Cooperate" : "Defect";
+                notifyPartnerTimeout();
+                p2Choice = await getAIDecision("P2");
             } else {
-                oppChoice = result.value;
+                p2Choice = result.value;
             }
-            expData.oppChoice = oppChoice;
-            expData.payoff = myChoice === "Cooperate" ? (oppChoice === "Cooperate" ? 70 : 0) : (oppChoice === "Cooperate" ? 100 : 30);
+            expData.oppChoice = p2Choice;
+            expData.payoff = (p2Choice === "Cooperate") ? 70 : 0;
+            expData.totalPoints += expData.payoff;
+            cleanupMatch(); // P1為最後讀取者
+            showPayoffResult();
+        } else {
+            // Player2：對方(P1)已合作才會走到這一步，直接送出自己的選擇並依規則計分（不需再等待P1）
+            await fbDb.ref(`matches/${matchId}/p2Choice`).set(myChoice);
+            expData.payoff = (myChoice === "Cooperate") ? 70 : 100;
+            expData.oppChoice = "Cooperate";
             expData.totalPoints += expData.payoff;
             showPayoffResult();
         }
+
+        /* [PD-SUSPENDED 2026-12-11] 囚徒困境真人對局（雙方各自送出選擇，等待對方送出後才計分）
+        // PD：
+        let myField = matchState.myRole === "a" ? "choiceA" : "choiceB";
+        let otherField = matchState.myRole === "a" ? "choiceB" : "choiceA";
+        await fbDb.ref(`matches/${matchId}/${myField}`).set(myChoice);
+        let result = await waitForPath(`matches/${matchId}/${otherField}`, v => v, PARTNER_CHOICE_TIMEOUT_MS);
+        let oppChoice;
+        if (result.timedOut) { oppChoice = (Math.random() < LIT_PARAMS.PD_COOPERATE) ? "Cooperate" : "Defect"; }
+        else { oppChoice = result.value; }
+        expData.oppChoice = oppChoice;
+        expData.payoff = myChoice === "Cooperate" ? (oppChoice === "Cooperate" ? 70 : 0) : (oppChoice === "Cooperate" ? 100 : 30);
+        expData.totalPoints += expData.payoff;
+        showPayoffResult();
+        */
     }
 
     function runProgressBar(duration, callback) {
@@ -1304,33 +1609,37 @@
         }, intervalTime);
     }
 
-    function calculatePayoffSimulated() {
-        let gType = expData.gameType;
+    // AI對手局的計分：玩家1選合作時由AI決定玩家2的選擇（decisionP為其Promise）；玩家2局中AI(玩家1)已於先前決定為合作
+    async function calculatePayoffAI(decisionP) {
         let choice = expData.choice;
-        let oppChoice = "Defect", payoff = 0;
-
-        if (gType === "Trust") {
-            if (expData.trustRole === "Player1") {
-                if (choice === "End") {
-                    payoff = 30;
-                    oppChoice = "-";
-                } else {
-                    oppChoice = (Math.random() < LIT_PARAMS.TRUST_P2_COOPERATE) ? "Cooperate" : "Defect";
-                    payoff = (oppChoice === "Cooperate") ? 70 : 0;
-                }
+        let oppChoice, payoff = 0;
+        if (expData.trustRole === "Player1") {
+            if (choice === "End") {
+                payoff = 30; oppChoice = "-";
             } else {
-                oppChoice = "Cooperate";
-                payoff = (choice === "Cooperate") ? 70 : 100;
+                oppChoice = await decisionP;
+                payoff = (oppChoice === "Cooperate") ? 70 : 0;
             }
         } else {
-            oppChoice = (Math.random() < LIT_PARAMS.PD_COOPERATE) ? "Cooperate" : "Defect";
-            payoff = choice === "Cooperate" ? (oppChoice === "Cooperate" ? 70 : 0) : (oppChoice === "Cooperate" ? 100 : 30);
+            oppChoice = "Cooperate";
+            payoff = (choice === "Cooperate") ? 70 : 100;
         }
-
         expData.payoff = payoff;
         expData.oppChoice = oppChoice;
         expData.totalPoints += payoff;
     }
+
+    /* [PD-SUSPENDED 2026-12-11] 原 calculatePayoffSimulated（依文獻機率抽樣的模擬對手，含PD分支）已由 calculatePayoffAI 取代：
+    function calculatePayoffSimulated() {
+        let gType = expData.gameType, choice = expData.choice, oppChoice = "Defect", payoff = 0;
+        if (gType === "Trust") { ... }
+        else {
+            oppChoice = (Math.random() < LIT_PARAMS.PD_COOPERATE) ? "Cooperate" : "Defect";
+            payoff = choice === "Cooperate" ? (oppChoice === "Cooperate" ? 70 : 0) : (oppChoice === "Cooperate" ? 100 : 30);
+        }
+        expData.payoff = payoff; expData.oppChoice = oppChoice; expData.totalPoints += payoff;
+    }
+    */
 
     function showPayoffResult() {
         let gPts = expData.payoff * 0.5;
@@ -1381,7 +1690,7 @@
     async function submitAllData() {
         // 驗證：您對於這個AI聊天機器人的感覺為？（感知擬人化 - 後測）
         // Human組對手不是AI，這組題目被灰化、不需要也無法填答，跳過驗證
-        if (expData.opponentGroup !== "Human") {
+        if (isOpponentAI()) {
             expData.postAnthro = {};
             for (let i = 1; i <= anthroItems.length; i++) {
                 let val = document.querySelector(`input[name="post_anthro_${i}"]:checked`);
@@ -1407,6 +1716,7 @@
         }
 
         Object.assign(expData, { age: ageNum, gender: gender.value, edu: edu.value, occupation, religion, ethnicity, email });
+        if (!expData.analysisGroup) expData.analysisGroup = expData.opponentGroup;
 
         let submitBtn = document.getElementById("btn-submit-all");
         submitBtn.disabled = true;
@@ -1422,7 +1732,10 @@
             });
 
             if (response.ok) {
+                markSlotDone();
                 cleanupPresence();
+                if (!TEST_MODE) { try { localStorage.setItem(DEVICE_FLAG_KEY, "1"); } catch (e) {} } // 本機標記：此裝置已完成
+                document.getElementById("end-code").innerText = expData.withdrawCode;
                 showStep("step-end");
             } else {
                 throw new Error("伺服器回應錯誤 (" + response.status + ")");
@@ -1435,7 +1748,9 @@
     }
 
     function cleanupPresence() {
-        if (fbDb) fbDb.ref('presence/' + expData.subjectId).remove();
+        if (!fbDb) return;
+        fbDb.ref('presence/' + expData.subjectId).remove();
+        fbDb.ref('matchAssignment/' + expData.subjectId).remove();
     }
 
     window.addEventListener('beforeunload', cleanupPresence);
