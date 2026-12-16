@@ -143,6 +143,12 @@
         <p>本研究目前招募已額滿，感謝您的關心。</p>
     </div>
 
+    <!-- 今日名額已滿（每日 AI 聊天組人數上限，用以控管 LLM 用量） -->
+    <div id="step-daily-full" class="step">
+        <h2>目前名額暫時已滿</h2>
+        <p>感謝您的關心，本研究目前名額暫時已滿（每日與每時段人數皆設有上限），歡迎您稍後或明天再來參加。</p>
+    </div>
+
     <!-- 情緒困擾：求助資源並終止實驗 -->
     <div id="step-crisis" class="step">
         <h2>我們關心您的狀況</h2>
@@ -366,6 +372,11 @@
     const TURNSTILE_SITEKEY = "";
     const CELL_TARGET = 36;     // 每一格（對手類型 × 賽局角色）的有效樣本目標人數
     const MAX_LOGINS = 420;     // 登入（按下同意）人數上限
+    const AI_CHAT_DAILY_MAX = 20; // 每天（台灣時間）可進入「AI有聊天」組的人數上限；用以控管LLM每日額度（RPD/TPD）
+    // 集中收案時的每時段上限：任意 AI_CHAT_WINDOW_MIN 分鐘內，最多只分派 AI_CHAT_WINDOW_MAX 人進「AI有聊天」組（控管每分鐘TPM）。
+    // 超過時，新來的人會自動分到其他格（AI無聊天／真人），因此大班同時進場時，真人組與AI無聊天組的比例會自然變多。
+    const AI_CHAT_WINDOW_MIN = 10;
+    const AI_CHAT_WINDOW_MAX = 6;
     const AI_DECIDE_TIMEOUT_MS = 20000; // 等待AI決策的最長時間，逾時改用文獻機率抽樣
     const DEVICE_FLAG_KEY = "study1_done_v2";
     const QUERY = new URLSearchParams(window.location.search);
@@ -391,9 +402,9 @@
         matchType: "",       // 實際配對結果："Human" | "Simulated_Fallback" | "AI"（用於研究者除錯/debrief，不對受試者顯示）
         passedQuiz: true, quizTries: 0,
         preHabit: {}, preAttitude: {}, preAnthro: {}, postAnthro: {},
-        chatResponse: "", chatTurns: 0, chatChars: 0, chatDurationSec: 0, // V2：不儲存對話原文，僅記錄話題、回合數、字數與時間
+        chatResponse: "", chatTurns: 0, chatChars: 0, chatDurationSec: 0, chatModels: "", oppDecisionModel: "", // V2：不儲存對話原文，僅記錄話題、回合數、字數與時間
         consentAt: "", consentVersion: CONSENT_VERSION, withdrawCode: "",
-        analysisGroup: "", oppChoiceSource: "", opponentSwitchedToAI: false, isTest: TEST_MODE,
+        analysisGroup: "", oppChoiceSource: "", opponentSwitchedToAI: false, isTest: TEST_MODE, collectSrc: (new URLSearchParams(location.search).get("src") || "").slice(0, 30),
         gamePlayed: "", gameKnowledge: "",
         choice: "", pred: "", conf: 0, payoff: 0, oppChoice: "",
         totalPoints: 0,
@@ -517,7 +528,7 @@
 
         // 3) 分派組別（含配額控管）
         let ok = await assignCell();
-        if (!ok) { showStep("step-full"); return; }
+        if (!ok) { showStep(dailyFullFlag ? "step-daily-full" : "step-full"); return; }
 
         // 4) 依組別建立畫面
         if (expData.opponentGroup !== "Human") expData.matchType = "AI";
@@ -537,6 +548,11 @@
         expData.trustRole = role;
     }
 
+    // 台灣時間的日期字串（YYYY-MM-DD），作為每日計數的鍵
+    function taipeiDate() { return new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10); }
+    let myDailyRef = null, myDailyTs = 0;      // 本人在「今日AI聊天組」的計數節點
+    let dailyFullFlag = false;
+
     async function assignCell() {
         // 測試用：?testGame=Trust_P1|Trust_P2 強制成真人組；?testGroup=AI_Chat|AI_NoChat|Human 強制對手類型
         let testGame = QUERY.get("testGame"), testGroup = QUERY.get("testGroup");
@@ -548,20 +564,34 @@
             if (testGroup && opponentGroups.includes(testGroup)) expData.opponentGroup = testGroup;
             return true;
         }
-        let chosen = null, full = false;
+        let chosen = null, full = false, day = taipeiDate();
+        dailyFullFlag = false;
         try {
             await fbDb.ref("quota").transaction(q => {
-                chosen = null; full = false;
+                chosen = null; full = false; dailyFullFlag = false;
                 q = q || {};
                 let slots = q.slots || {};
                 let logins = q.loginCount || 0;
                 if (logins >= MAX_LOGINS) { full = true; return; } // 中止transaction（不寫入）
-                let open = allCells.filter(c => Object.keys(slots[c] || {}).length < CELL_TARGET);
-                if (open.length === 0) { full = true; return; }
+                let underTarget = allCells.filter(c => Object.keys(slots[c] || {}).length < CELL_TARGET);
+                // 今日AI聊天組人數（已分派者；中途離開且尚未開始聊天者會被移除，不計入）
+                let todayChat = (q.daily && q.daily[day] && q.daily[day].AI_Chat) || {};
+                let chatToday = Object.keys(todayChat).length;
+                let nowTs = Date.now();
+                let chatRecent = Object.keys(todayChat).filter(k => typeof todayChat[k] === "number" && todayChat[k] > nowTs - AI_CHAT_WINDOW_MIN * 60000).length;
+                let chatBlocked = chatToday >= AI_CHAT_DAILY_MAX || chatRecent >= AI_CHAT_WINDOW_MAX;
+                let open = underTarget.filter(c => !(c.indexOf("AI_Chat_") === 0 && chatBlocked));
+                if (open.length === 0) { full = true; dailyFullFlag = underTarget.length > 0; return; }
                 chosen = open[Math.floor(Math.random() * open.length)];
                 slots[chosen] = slots[chosen] || {};
                 slots[chosen][expData.subjectId] = "reserved";
                 q.slots = slots;
+                if (chosen.indexOf("AI_Chat_") === 0) {
+                    q.daily = q.daily || {};
+                    q.daily[day] = q.daily[day] || {};
+                    q.daily[day].AI_Chat = q.daily[day].AI_Chat || {};
+                    q.daily[day].AI_Chat[expData.subjectId] = nowTs;
+                }
                 q.loginCount = logins + 1;
                 return q;
             });
@@ -574,10 +604,19 @@
         applyCell(chosen);
         // 中途離開（關閉分頁／斷線）時自動釋出名額
         try { fbDb.ref(`quota/slots/${chosen}/${expData.subjectId}`).onDisconnect().remove(); } catch (e) {}
+        if (chosen.indexOf("AI_Chat_") === 0) {
+            try {
+                myDailyRef = fbDb.ref(`quota/daily/${day}/AI_Chat/${expData.subjectId}`);
+                myDailyTs = Date.now();
+                myDailyRef.onDisconnect().remove(); // 尚未開始聊天就離開：不佔今日名額；開始聊天後會取消此設定
+            } catch (e) {}
+        }
         return true;
     }
 
     function releaseMySlot() {
+        // 尚未開始聊天就釋出：一併釋出今日AI聊天組名額（已開始聊天者已耗用LLM額度，名額不退）
+        if (myDailyRef && !chatStartTime) { try { myDailyRef.remove(); } catch (e) {} myDailyRef = null; }
         if (!fbDb || !mySlotCell) return;
         fbDb.ref(`quota/slots/${mySlotCell}/${expData.subjectId}`).remove();
         mySlotCell = null;
@@ -807,6 +846,10 @@
         if (!response.ok) throw new Error("AI API 回應錯誤 (" + response.status + ")");
         let data = await response.json();
         let reply = data.reply || "";
+        // 記錄實際回覆的模型（主模型限流時會自動換備援模型）
+        if (data.model && !expData.chatModels.split("|").includes(data.model)) {
+            expData.chatModels = expData.chatModels ? expData.chatModels + "|" + data.model : data.model;
+        }
         if (reply.includes("[[CRISIS]]")) { triggerCrisis(); return ""; } // AI判斷受試者表達情緒困擾
         return reply;
     }
@@ -975,6 +1018,8 @@
 
         expData.chatTopic = topics[idx].text;
         chatStartTime = Date.now();
+        // 已開始聊天：此人已耗用LLM額度，取消「離開即釋出」，今日名額確定佔用
+        if (myDailyRef) { try { myDailyRef.onDisconnect().cancel(); myDailyRef.set(myDailyTs); } catch (e) {} }
 
         let input = document.getElementById("chat-input");
         input.disabled = false;
@@ -1465,7 +1510,7 @@
             });
             clearTimeout(timer);
             let d = await r.json();
-            if (d && valid.includes(d.choice)) { expData.oppChoiceSource = "LLM"; return d.choice; }
+            if (d && valid.includes(d.choice)) { expData.oppChoiceSource = "LLM"; expData.oppDecisionModel = d.model || ""; return d.choice; }
             throw new Error("AI決策格式不正確：" + JSON.stringify(d));
         } catch (e) {
             console.warn("[AI決策] 失敗，改用文獻機率抽樣：", e);
